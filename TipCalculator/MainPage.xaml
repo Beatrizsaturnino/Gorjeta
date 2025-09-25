@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TipCalculator.MainPage">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto, Auto, Auto"
+          ColumnDefinitions="*, *"
+          Padding="40">
+
+        <!-- Conta -->
+        <Label Text="Conta" VerticalOptions="Center" Grid.Row="0" Grid.Column="0"/>
+        <Entry x:Name="billInput" Placeholder="Digite o valor" Keyboard="Numeric" Grid.Row="0" Grid.Column="1"/>
+
+        <!-- Gorjeta -->
+        <Label Text="Gorjeta" Grid.Row="1" Grid.Column="0"/>
+        <Label x:Name="tipOutput" Text="0.00" Grid.Row="1" Grid.Column="1"/>
+
+        <!-- Total -->
+        <Label Text="Total" Grid.Row="2" Grid.Column="0"/>
+        <Label x:Name="totalOutput" Text="0.00" Grid.Row="2" Grid.Column="1"/>
+
+        <!-- Percentual -->
+        <Label Text="Percentual" VerticalOptions="End" HorizontalOptions="Start" Grid.Row="3" Grid.Column="0"/>
+        <Label x:Name="tipPercent" Text="15%" VerticalOptions="End" HorizontalOptions="End" Grid.Row="3" Grid.Column="1"/>
+
+        <!-- Slider -->
+        <Slider x:Name="tipPercentSlider" Minimum="0" Maximum="100" Value="15"
+                ValueChanged="OnSliderValueChanged"
+                Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"/>
+
+        <!-- Botões -->
+        <Button Text="15%" Clicked="OnNormalTip" Margin="5" Grid.Row="5" Grid.Column="0"/>
+        <Button Text="20%" Clicked="OnGenerousTip" Margin="5" Grid.Row="5" Grid.Column="1"/>
+        <Button Text="Arredondar ↓" Clicked="OnRoundDown" Margin="5" Grid.Row="6" Grid.Column="0"/>
+        <Button Text="Arredondar ↑" Clicked="OnRoundUp" Margin="5" Grid.Row="6" Grid.Column="1"/>
+
+    </Grid>
+</ContentPage>
